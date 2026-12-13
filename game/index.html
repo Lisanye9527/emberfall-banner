@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Banner — a turn-based tactics game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>⚑ EMBERFALL BANNER</h1>
+      <p id="objective">Hold the bridge. Break the Hollow Host — defeat every foe on the ash ridge.</p>
+    </div>
+    <div id="round-block">
+      <div id="round-label">ROUND 1</div>
+      <div id="army-label">Banner 4 · Host 6</div>
+    </div>
+  </header>
+
+  <section id="play-area">
+    <div id="board-wrap">
+      <canvas id="board" width="768" height="648"></canvas>
+      <div id="turn-strip" aria-label="Turn order"></div>
+    </div>
+
+    <aside id="panel">
+      <div id="active-card">
+        <div id="active-name">Kael</div>
+        <div id="active-class">Blade · your move</div>
+        <div id="active-stats"></div>
+        <div id="active-blurb"></div>
+      </div>
+
+      <div id="action-row">
+        <button id="btn-ability" type="button">Ability</button>
+        <button id="btn-wait" type="button">Wait ⏎</button>
+        <button id="btn-undo" type="button">Undo move</button>
+      </div>
+      <p id="hint">Click a teal tile to move, a red-ringed foe to strike. Hover a foe for the damage preview.</p>
+
+      <div id="preview-card" class="hidden">
+        <div id="preview-title">Strike preview</div>
+        <div id="preview-body"></div>
+      </div>
+
+      <div id="terrain-card">
+        <div id="terrain-title">Ash plain</div>
+        <div id="terrain-body">Open ground. No cover, no guard.</div>
+      </div>
+
+      <div id="legend-card">
+        <span>🌲 Charwood cover</span><span>⛰ High cinder +range</span>
+        <span>🏛 Ruins guard</span><span>🌋 Vent burns</span>
+        <span>🌉 Bridge crosses</span><span>🔥 Ember river blocks</span>
+      </div>
+
+      <div id="log-wrap">
+        <div id="log-title">Battle log</div>
+        <ul id="log"></ul>
+      </div>
+
+      <div id="footer-row">
+        <button id="btn-restart" type="button">↻ New battle</button>
+        <button id="btn-sound" type="button">🔊 Sound on</button>
+      </div>
+      <p id="keys">Keys: arrows move cursor · Enter select · A ability · Space wait · Esc cancel</p>
+    </aside>
+  </section>
+
+  <div id="end-overlay" class="hidden">
+    <div id="end-card">
+      <h2 id="end-title">VICTORY</h2>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <button id="btn-again" type="button">⚑ Fight again</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
